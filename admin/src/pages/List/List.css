@@ -1,0 +1,100 @@
+.list-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.list-table-format {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 0.5fr;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border: 1px solid #e9e9e9;
+    border-top: none;
+    font-size: 13px;
+    background-color: #ffffff;
+}
+
+.list-table-format.title {
+    background-color: #f9f9f9;
+    border-top: 1px solid #e9e9e9;
+    font-size: 14px;
+    color: #454545;
+}
+
+.list-food-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cursor {
+    cursor: pointer;
+}
+
+.delete-icon {
+    color: #ff4d4f;
+    font-weight: bold;
+    font-size: 16px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.delete-icon:hover {
+    background-color: #fff2f0;
+    color: #ff7875;
+}
+
+/* Spinner and Loaders */
+.spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    color: #7a7a7a;
+    gap: 15px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #ff5722;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    color: #999;
+    border: 1px dashed #ccc;
+    border-radius: 6px;
+    background-color: #fafafa;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .list-table-format {
+        grid-template-columns: 1fr 2fr 1fr;
+        font-size: 12px;
+    }
+    .list-table-format.title b:nth-child(3),
+    .list-table-format.title b:nth-child(4),
+    .list-table-format p:nth-child(3),
+    .list-table-format p:nth-child(4) {
+        display: none;
+    }
+}
